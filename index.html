@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Resume Analyzer</title>
+
+<style>
+/* ===== BASE ===== */
+body{
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:#f8f9fa;
+    margin:0;
+    color:#202124;
+}
+.dark{
+    background:#121212;
+    color:#e0e0e0;
+}
+
+/* ===== HEADER ===== */
+.fancy-header{
+    background:linear-gradient(135deg,#1a73e8,#4285f4);
+    color:white;
+    padding:25px;
+}
+.header-inner{
+    max-width:1000px;
+    margin:auto;
+    text-align:center;
+}
+.fancy-header h1{font-size:36px;margin:0;}
+.fancy-header p{margin:6px 0 10px;opacity:.95;}
+.top-controls select,
+.top-controls button{
+    padding:8px 14px;
+    border-radius:6px;
+    border:none;
+    margin:5px;
+}
+
+/* ===== LAYOUT ===== */
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+/* ===== CARD ===== */
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 25px rgba(0,0,0,.15);
+}
+.dark .card{background:#1e1e1e;}
+
+/* ===== INPUTS & BUTTONS ===== */
+input,select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+button{
+    background:#1a73e8;
+    color:white;
+    border:none;
+    border-radius:6px;
+    padding:10px;
+    cursor:pointer;
+}
+button:hover{background:#1558b0;transform:scale(1.05);}
+
+/* ===== PROGRESS ===== */
+.progress-box{
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+}
+.progress-bar{
+    width:0%;
+    padding:10px;
+    background:#0f9d58;
+    color:white;
+    text-align:center;
+    transition:width 1s ease;
+}
+
+/* ===== SCORE STATUS ===== */
+.score-status{
+    margin-top:12px;
+    padding:12px;
+    border-radius:10px;
+    font-weight:bold;
+    text-align:center;
+}
+.score-excellent{
+    background:linear-gradient(135deg,#34a853,#0f9d58);
+    color:white;
+}
+.score-good{
+    background:linear-gradient(135deg,#fbbc04,#f29900);
+}
+
+/* ===== JOB / COURSE ===== */
+.job,.course{
+    background:#f1f3f4;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:8px;
+}
+.dark .job,.dark .course{background:#2a2a2a;}
+
+/* ===== FOOTER ===== */
+footer{
+    text-align:center;
+    padding:15px;
+    background:white;
+}
+.dark footer{background:#1f1f1f;}
+</style>
+</head>
+
+<body>
+
+<header class="fancy-header">
+    <div class="header-inner">
+        <h1 id="title">AI Resume Analyzer</h1>
+        <p id="subtitle">Analyze • Improve • Get Hired</p>
+        <div class="top-controls">
+            <select onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+            </select>
+            <button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+        </div>
+    </div>
+</header>
+
+<div class="container grid">
+
+<!-- UPLOAD -->
+<section class="card">
+    <h3>Upload Resume</h3>
+    <input type="file">
+    <input type="text" placeholder="Enter skills (Python, ML, HTML)">
+    <button onclick="analyze()">Analyze Resume</button>
+    <p id="loading" style="display:none;">🔄 Analyzing...</p>
+</section>
+
+<!-- TARGET JOB -->
+<section class="card">
+    <h3>Target Job Role</h3>
+    <select>
+        <option>Python Developer</option>
+        <option>Data Scientist</option>
+        <option>Web Developer</option>
+    </select>
+    <div class="score-status score-excellent">
+        Resume matches 82% with selected role
+    </div>
+</section>
+
+<!-- SCORE -->
+<section class="card">
+    <h3>Resume Score</h3>
+    <div class="progress-box">
+        <div class="progress-bar" id="scoreBar">0%</div>
+    </div>
+    <div id="scoreText" class="score-status">
+        Click analyze to get score
+    </div>
+    <div class="score-status" id="matchBadge">MATCH: --</div>
+</section>
+
+<!-- SKILL MATCH -->
+<section class="card">
+    <h3>Skill Match Analysis</h3>
+
+    <p>Python</p>
+    <div class="progress-box"><div class="progress-bar" style="width:90%">90%</div></div>
+
+    <p>Machine Learning</p>
+    <div class="progress-box"><div class="progress-bar" style="width:75%">75%</div></div>
+
+    <p>HTML / CSS</p>
+    <div class="progress-box"><div class="progress-bar" style="width:65%">65%</div></div>
+</section>
+
+<!-- AI SUGGESTIONS -->
+<section class="card">
+    <h3>AI Resume Suggestions</h3>
+    <ul>
+        <li>✔ Add more technical keywords</li>
+        <li>✔ Use action verbs</li>
+        <li>✔ Improve project descriptions</li>
+        <li>⚠ Certifications section missing</li>
+    </ul>
+</section>
+
+<!-- JOBS -->
+<section class="card">
+    <h3>Recommended Job Roles</h3>
+    <div class="job">Python Developer</div>
+    <div class="job">AI / ML Engineer (Fresher)</div>
+    <div class="job">Data Analyst</div>
+</section>
+
+<!-- COURSES -->
+<section class="card">
+    <h3>Recommended Courses</h3>
+    <div class="course">
+        Machine Learning with Python –
+        <a href="https://www.coursera.org/learn/machine-learning" target="_blank">View</a>
+    </div>
+    <div class="course">
+        AWS Cloud Fundamentals –
+        <a href="https://www.coursera.org/learn/aws-cloud-technical-essentials" target="_blank">View</a>
+    </div>
+    <div class="course">
+        Full Stack Development –
+        <a href="https://www.udemy.com" target="_blank">View</a>
+    </div>
+</section>
+
+</div>
+
+<footer>
+© 2026 AI Resume Analyzer | Mini Project
+</footer>
+
+<script>
+function analyze(){
+    document.getElementById("loading").style.display="block";
+    setTimeout(()=>{
+        let score=Math.floor(Math.random()*31)+70;
+        scoreBar.style.width=score+"%";
+        scoreBar.innerText=score+"%";
+
+        let box=document.getElementById("scoreText");
+        let badge=document.getElementById("matchBadge");
+
+        if(score>=80){
+            box.innerText="🏆 Excellent Resume – ATS Friendly";
+            box.className="score-status score-excellent";
+            badge.innerText="MATCH: HIGH";
+        }else{
+            box.innerText="👍 Good Resume – Can Improve";
+            box.className="score-status score-good";
+            badge.innerText="MATCH: MEDIUM";
+        }
+        document.getElementById("loading").style.display="none";
+    },1500);
+}
+function toggleDarkMode(){document.body.classList.toggle("dark");}
+function changeLanguage(lang){
+    if(lang==="hi"){
+        title.innerText="AI रिज़्यूमे विश्लेषक";
+        subtitle.innerText="विश्लेषण • सुधार • नौकरी";
+    }else{location.reload();}
+}
+</script>
+
+</body>
+</html>

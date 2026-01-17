@@ -1,0 +1,166 @@
+/* GLOBAL RESET & BASE */
+* {
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', Arial, sans-serif;
+    background: #f4f6f8;
+    color: #202124;
+    line-height: 1.6;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, #1a73e8, #4285f4);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.top-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+select, button {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    margin-left: 5px;
+    font-size: 14px;
+    background: #fff;
+    color: #202124;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+select:hover, button:hover {
+    background: #e8f0fe;
+    transform: scale(1.05);
+}
+
+/* CONTAINER */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* HERO & CARDS */
+.hero, .card {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero:hover, .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.card h3 {
+    color: #1a73e8;
+}
+
+/* INPUTS & BUTTONS */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+input:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 6px rgba(26,115,232,0.4);
+    outline: none;
+}
+
+button {
+    width: 100%;
+    background: #1a73e8;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background: #1558c0;
+    transform: translateY(-2px);
+}
+
+/* PROGRESS BAR */
+.progress-box {
+    background: #ddd;
+    height: 26px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #1a73e8, #34a853);
+    color: white;
+    text-align: right;
+    padding-right: 10px;
+    border-radius: 20px;
+    transition: width 0.5s ease-in-out;
+}
+
+/* JOBS & COURSES */
+.job, .course {
+    border-left: 4px solid #1a73e8;
+    padding-left: 10px;
+    margin-bottom: 10px;
+}
+
+.course a {
+    text-decoration: none;
+    color: #1a73e8;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: white;
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.05);
+}
+
+/* DARK MODE */
+.dark {
+    background: #121212;
+    color: #e0e0e0;
+}
+
+.dark .hero,
+.dark .card,
+.dark footer {
+    background: #1e1e1e;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+}
+
+.dark input {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: #e0e0e0;
+}
+
+.dark button {
+    background: #4285f4;
+}
